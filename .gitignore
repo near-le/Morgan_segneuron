@@ -1,0 +1,12 @@
+data/
+output/
+weights/
+slurm_logs/
+env/
+code/SegNeuron/Train_and_Inference/models/
+code/SegNeuron/logs/
+*.ckpt
+*.npy
+*.tif
+__pycache__/
+*.pyc
