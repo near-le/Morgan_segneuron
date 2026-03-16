@@ -1,0 +1,27 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+Lmod has detected the following error: The following module(s) are unknown:
+"cuda"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "cuda"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+AttrDict({'NAME': 'SegNeuron', 'MODEL': {'pre_train': False, 'pretrain_path': '/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/models/masked/2026-02-19--19-35-19_SegNeuron/ model-400000.ckpt', 'continue_train': True, 'continue_path': '/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt', 'model_type': 'superhuman'}, 'TRAIN': {'resume': False, 'if_valid': True, 'cache_path': './caches/', 'save_path': './models/small_data', 'pad': 0, 'loss_func': 'BCELoss', 'opt_type': 'adam', 'display_freq': 100, 'total_iters': 400000, 'warmup_iters': 0, 'base_lr': 0.001, 'end_lr': 0.0001, 'save_freq': 2000, 'valid_freq': 2000, 'decay_iters': 200000, 'weight_decay': None, 'power': 1.5, 'batch_size': 8, 'num_workers': 32, 'if_cuda': True, 'random_seed': 666, 'min_valid_iter': 10000, 'freq_mix_prob': 0.25, 'spa_mix_prob': 0.25}, 'DATA': {'min_noise_std': 0.01, 'max_noise_std': 0.2, 'min_kernel_size': 3, 'max_kernel_size': 9, 'min_sigma': 0, 'max_sigma': 2, 'data_folder': '/gpfs/radev/project/kuan/ntl5/segneuron/data/small_training', 'data_folder_val': '/gpfs/radev/project/kuan/ntl5/segneuron/data/dilate_inference', 'start_slice': 0, 'end_slice': 1, 'val_start': 0, 'val_end': 100, 'predict_split': False, 'if_ignore_bg': True}, 'OUTPUT': {'affinities': '/gpfs/radev/project/kuan/ntl5/segneuron/output/finetune/affinities_2k_dilated_linda.npy', 'bounds': '/gpfs/radev/project/kuan/ntl5/segneuron/output/finetune/bounds_2k_dilated_linda.tif'}, 'path': 'SegNeuron.yaml', 'time': '2026-03-03--15-58-18', 'cache_path': './caches/2026-03-03--15-58-18_SegNeuron', 'save_path': './models/small_data/2026-03-03--15-58-18_SegNeuron', 'record_path': './models/small_data/2026-03-03--15-58-18_SegNeuron/2026-03-03--15-58-18_SegNeuron', 'valid_path': './models/small_data/2026-03-03--15-58-18_SegNeuron/valid'})
+Traceback (most recent call last):
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py", line 271, in <module>
+    train_provider, valid_provider = load_dataset(cfg)
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py", line 82, in load_dataset
+    train_provider = Provider('train', cfg)
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_provider.py", line 270, in __init__
+    self.data = Train(cfg)
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_provider.py", line 48, in __init__
+    file_num = len(os.listdir(self.folder_name)) // 2
+FileNotFoundError: [Errno 2] No such file or directory: '/gpfs/radev/project/kuan/ntl5/segneuron/data/small_training/J0126-sbem'

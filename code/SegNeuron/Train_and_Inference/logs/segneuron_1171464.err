@@ -1,0 +1,31 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+Lmod has detected the following error: The following module(s) are unknown:
+"cuda"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "cuda"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+AttrDict({'NAME': 'SegNeuron', 'MODEL': {'pre_train': False, 'pretrain_path': '/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt', 'continue_train': True, 'continue_path': '/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt', 'model_type': 'superhuman'}, 'TRAIN': {'resume': False, 'if_valid': True, 'cache_path': './caches/', 'save_path': './models/', 'pad': 0, 'loss_func': 'BCELoss', 'opt_type': 'adam', 'display_freq': 100, 'total_iters': 400000, 'warmup_iters': 0, 'base_lr': 0.001, 'end_lr': 0.0001, 'save_freq': 2000, 'valid_freq': 2000, 'decay_iters': 200000, 'weight_decay': None, 'power': 1.5, 'batch_size': 8, 'num_workers': 32, 'if_cuda': True, 'random_seed': 666, 'min_valid_iter': 10000, 'freq_mix_prob': 0.25, 'spa_mix_prob': 0.25}, 'DATA': {'min_noise_std': 0.01, 'max_noise_std': 0.2, 'min_kernel_size': 3, 'max_kernel_size': 9, 'min_sigma': 0, 'max_sigma': 2, 'data_folder': '/gpfs/radev/project/kuan/ntl5/segneuron/data/linda_training', 'data_folder_val': '/gpfs/radev/project/kuan/ntl5/segneuron/data/', 'start_slice': 0, 'end_slice': 1, 'val_start': 0, 'val_end': 100, 'predict_split': False, 'if_ignore_bg': True}, 'OUTPUT': {'affinities': '/gpfs/radev/project/kuan/ntl5/segneuron/output/affinities.npy', 'bounds': '/gpfs/radev/project/kuan/ntl5/segneuron/output/bounds.tif'}, 'path': 'SegNeuron.yaml', 'time': '2026-02-19--12-52-30', 'cache_path': './caches/2026-02-19--12-52-30_SegNeuron', 'save_path': './models/2026-02-19--12-52-30_SegNeuron', 'record_path': './models/2026-02-19--12-52-30_SegNeuron/2026-02-19--12-52-30_SegNeuron', 'valid_path': './models/2026-02-19--12-52-30_SegNeuron/valid'})
+/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(ckpt_path)
+/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 32 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+step 1, loss = 0.348908, labeled_loss=0.000000 (wt: *1, lr: 0.00099999, et: 10.49 sec, rd: 699.27 min)
+step 100, loss = 0.320764, labeled_loss=0.000000 (wt: *1, lr: 0.00099933, et: 96.42 sec, rd: 3562.70 min)
+step 200, loss = 0.303127, labeled_loss=0.000000 (wt: *1, lr: 0.00099865, et: 97.72 sec, rd: 4545.03 min)
+step 300, loss = 0.298655, labeled_loss=0.000000 (wt: *1, lr: 0.00099798, et: 97.80 sec, rd: 5036.62 min)
+step 400, loss = 0.290224, labeled_loss=0.000000 (wt: *1, lr: 0.00099730, et: 97.87 sec, rd: 5331.93 min)
+step 500, loss = 0.286137, labeled_loss=0.000000 (wt: *1, lr: 0.00099663, et: 97.71 sec, rd: 5526.49 min)
+step 600, loss = 0.297660, labeled_loss=0.000000 (wt: *1, lr: 0.00099595, et: 97.62 sec, rd: 5664.15 min)
+step 700, loss = 0.284302, labeled_loss=0.000000 (wt: *1, lr: 0.00099528, et: 97.65 sec, rd: 5767.22 min)
+/var/spool/slurmd/job1171464/slurm_script: line 23: 4186968 Killed                  python supervised_train.py
+slurmstepd: error: Detected 1 oom_kill event in StepId=1171464.batch. Some of the step tasks have been OOM Killed.

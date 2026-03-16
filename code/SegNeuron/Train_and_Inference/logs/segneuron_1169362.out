@@ -1,0 +1,4 @@
+cfg_file: SegNeuron.yaml
+mode: train
+time stamp: 2026-02-19--00-32-21
+Caching datasets ... 

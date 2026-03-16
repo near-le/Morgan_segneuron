@@ -1,0 +1,56 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+Lmod has detected the following error: The following module(s) are unknown:
+"cuda"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "cuda"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+AttrDict({'NAME': 'SegNeuron', 'MODEL': {'pre_train': False, 'pretrain_path': '/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt', 'continue_train': True, 'continue_path': '/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt', 'model_type': 'superhuman'}, 'TRAIN': {'resume': False, 'if_valid': True, 'cache_path': './caches/', 'save_path': './models/', 'pad': 0, 'loss_func': 'BCELoss', 'opt_type': 'adam', 'display_freq': 100, 'total_iters': 400000, 'warmup_iters': 0, 'base_lr': 0.001, 'end_lr': 0.0001, 'save_freq': 2000, 'valid_freq': 2000, 'decay_iters': 200000, 'weight_decay': None, 'power': 1.5, 'batch_size': 8, 'num_workers': 32, 'if_cuda': True, 'random_seed': 666, 'min_valid_iter': 10000, 'freq_mix_prob': 0.25, 'spa_mix_prob': 0.25}, 'DATA': {'min_noise_std': 0.01, 'max_noise_std': 0.2, 'min_kernel_size': 3, 'max_kernel_size': 9, 'min_sigma': 0, 'max_sigma': 2, 'data_folder': '/gpfs/radev/project/kuan/ntl5/segneuron/data/linda_training', 'data_folder_val': '/gpfs/radev/project/kuan/ntl5/segneuron/data/', 'start_slice': 0, 'end_slice': 1, 'val_start': 0, 'val_end': 100, 'predict_split': False, 'if_ignore_bg': True}, 'OUTPUT': {'affinities': '/gpfs/radev/project/kuan/ntl5/segneuron/output/affinities.npy', 'bounds': '/gpfs/radev/project/kuan/ntl5/segneuron/output/bounds.tif'}, 'path': 'SegNeuron.yaml', 'time': '2026-02-19--13-22-26', 'cache_path': './caches/2026-02-19--13-22-26_SegNeuron', 'save_path': './models/2026-02-19--13-22-26_SegNeuron', 'record_path': './models/2026-02-19--13-22-26_SegNeuron/2026-02-19--13-22-26_SegNeuron', 'valid_path': './models/2026-02-19--13-22-26_SegNeuron/valid'})
+/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(ckpt_path)
+/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 32 worker processes in total. Our suggested max number of worker in current system is 6, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py", line 276, in <module>
+    loop(cfg, train_provider, model, optimizer, init_iters, writer)
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py", line 180, in loop
+    inputs, target, bound, bmask = train_provider.next()
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_provider.py", line 295, in next
+    self.build()
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_provider.py", line 286, in build
+    self.data_iter = iter(
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 484, in __iter__
+    return self._get_iterator()
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 415, in _get_iterator
+    return _MultiProcessingDataLoaderIter(self)
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1191, in __init__
+    self._reset(loader, first_iter=True)
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1228, in _reset
+    self._try_put_index()
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1482, in _try_put_index
+    self._index_queues[worker_queue_idx].put((self._send_idx, index))  # type: ignore[possibly-undefined]
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/multiprocessing/queues.py", line 94, in put
+    self._start_thread()
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/multiprocessing/queues.py", line 177, in _start_thread
+    self._thread.start()
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/threading.py", line 940, in start
+    self._started.wait()
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/threading.py", line 607, in wait
+    signaled = self._cond.wait(timeout)
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/threading.py", line 320, in wait
+    waiter.acquire()
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 70, in handler
+    def handler(signum, frame):
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 73, in handler
+    _error_if_any_worker_fails()
+RuntimeError: DataLoader worker (pid 3021246) is killed by signal: Killed. 
+slurmstepd: error: Detected 5 oom_kill events in StepId=1171486.batch. Some of the step tasks have been OOM Killed.

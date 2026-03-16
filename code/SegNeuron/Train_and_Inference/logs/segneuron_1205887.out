@@ -1,0 +1,17 @@
+cfg_file: SegNeuron.yaml
+mode: train
+time stamp: 2026-03-03--19-50-51
+Caching datasets ... 
+load /gpfs/radev/project/kuan/ntl5/segneuron/data/small_training/J0126-sbem0.tif ...
+1
+Done (time: 0.14s)
+Building model on load mnet!
+Load pre-trained model from/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt
+a single GPU ... Done (time: 1.25s)
+***************save modol, iters = 500.***************
+***************save modol, iters = 1000.***************
+***************save modol, iters = 1500.***************
+***************save modol, iters = 2000.***************
+***************save modol, iters = 2500.***************
+***************save modol, iters = 3000.***************
+***Done***

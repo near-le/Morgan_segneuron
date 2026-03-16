@@ -1,0 +1,30 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+Lmod has detected the following error: The following module(s) are unknown:
+"cuda"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "cuda"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+AttrDict({'NAME': 'SegNeuron', 'MODEL': {'pre_train': False, 'pretrain_path': '/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/models/masked/2026-02-19--19-35-19_SegNeuron/ model-400000.ckpt', 'continue_train': True, 'continue_path': '/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt', 'model_type': 'superhuman'}, 'TRAIN': {'resume': False, 'if_valid': True, 'cache_path': './caches/', 'save_path': './models/small_data', 'pad': 0, 'loss_func': 'BCELoss', 'opt_type': 'adam', 'display_freq': 100, 'total_iters': 5000, 'warmup_iters': 0, 'base_lr': 5e-05, 'end_lr': 1e-05, 'save_freq': 500, 'valid_freq': 2000, 'decay_iters': 200000, 'weight_decay': None, 'power': 0.9, 'batch_size': 8, 'num_workers': 32, 'if_cuda': True, 'random_seed': 666, 'min_valid_iter': 10000, 'freq_mix_prob': 0.0, 'spa_mix_prob': 0.0}, 'DATA': {'min_noise_std': 0.01, 'max_noise_std': 0.2, 'min_kernel_size': 3, 'max_kernel_size': 9, 'min_sigma': 0, 'max_sigma': 2, 'data_folder': '/gpfs/radev/project/kuan/ntl5/segneuron/data/small_training', 'data_folder_val': '/gpfs/radev/project/kuan/ntl5/segneuron/data/small_inference', 'start_slice': 0, 'end_slice': 166, 'val_start': 0, 'val_end': 100, 'predict_split': False, 'if_ignore_bg': True}, 'OUTPUT': {'affinities': '/gpfs/radev/project/kuan/ntl5/segneuron/output/finetune/affinities_default_small.npy', 'bounds': '/gpfs/radev/project/kuan/ntl5/segneuron/output/finetune/bounds_default_small.tif'}, 'path': 'SegNeuron.yaml', 'time': '2026-03-03--19-24-11', 'cache_path': './caches/2026-03-03--19-24-11_SegNeuron', 'save_path': './models/small_data/2026-03-03--19-24-11_SegNeuron', 'record_path': './models/small_data/2026-03-03--19-24-11_SegNeuron/2026-03-03--19-24-11_SegNeuron', 'valid_path': './models/small_data/2026-03-03--19-24-11_SegNeuron/valid'})
+/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py:124: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(ckpt_path)
+/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 32 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+step 1, loss = 0.337528, labeled_loss=0.000000 (wt: *1, lr: 0.00005000, et: 8.99 sec, rd: 7.49 min)
+step 100, loss = 0.314448, labeled_loss=0.000000 (wt: *1, lr: 0.00004998, et: 36.71 sec, rd: 18.66 min)
+step 200, loss = 0.259187, labeled_loss=0.000000 (wt: *1, lr: 0.00004996, et: 37.09 sec, rd: 22.08 min)
+step 300, loss = 0.249298, labeled_loss=0.000000 (wt: *1, lr: 0.00004995, et: 37.08 sec, rd: 23.47 min)
+step 400, loss = 0.251042, labeled_loss=0.000000 (wt: *1, lr: 0.00004993, et: 37.09 sec, rd: 24.07 min)
+step 500, loss = 0.245097, labeled_loss=0.000000 (wt: *1, lr: 0.00004991, et: 37.09 sec, rd: 24.25 min)
+step 600, loss = 0.240224, labeled_loss=0.000000 (wt: *1, lr: 0.00004989, et: 37.12 sec, rd: 24.22 min)
+step 700, loss = 0.246401, labeled_loss=0.000000 (wt: *1, lr: 0.00004987, et: 37.13 sec, rd: 24.03 min)
+slurmstepd: error: *** JOB 1205882 ON r817u03n07 CANCELLED AT 2026-03-03T19:29:16 ***

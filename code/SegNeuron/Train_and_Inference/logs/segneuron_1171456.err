@@ -1,0 +1,24 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+Lmod has detected the following error: The following module(s) are unknown:
+"cuda"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "cuda"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+Traceback (most recent call last):
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py", line 270, in <module>
+    writer = init_project(cfg)
+  File "/gpfs/radev/project/kuan/ntl5/segneuron/code/SegNeuron/Train_and_Inference/supervised_train.py", line 48, in init_project
+    model_name = cfg.TRAIN.model_name
+  File "/gpfs/radev/home/ntl5/.conda/envs/segneuron_cpu/lib/python3.10/site-packages/attrdict/mixins.py", line 83, in __getattr__
+    raise AttributeError(
+AttributeError: 'AttrDict' instance has no attribute 'model_name'

@@ -1,0 +1,10 @@
+cfg_file: SegNeuron.yaml
+mode: train
+time stamp: 2026-02-19--00-49-38
+Caching datasets ... 
+load /gpfs/radev/project/kuan/ntl5/segneuron/data/linda_training/J0126-sbem0.tif ...
+1
+Done (time: 2.40s)
+Building model on load mnet!
+Load pre-trained model from/gpfs/radev/project/kuan/ntl5/segneuron/weights/SegNeuronModel.ckpt
+a single GPU ... Done (time: 2.66s)
